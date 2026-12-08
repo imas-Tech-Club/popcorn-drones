@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/imas-Tech-Club/popcorn-drones/contracts/schemas/telemetry.schema.json",
+  "title": "Telemetría de un drone (contrato v1)",
+  "type": "object",
+  "required": ["v", "drone_id", "ts"],
+  "properties": {
+    "v": {"const": 1},
+    "drone_id": {"$ref": "#/$defs/drone_id"},
+    "ts": {"type": "string", "format": "date-time"},
+    "battery": {
+      "type": "object",
+      "required": ["percent", "voltage"],
+      "properties": {
+        "percent": {"type": "number", "minimum": 0, "maximum": 100},
+        "voltage": {"type": "number", "minimum": 0}
+      }
+    },
+    "gps": {
+      "type": "object",
+      "required": ["lat", "lon", "alt_m", "fix"],
+      "properties": {
+        "lat": {"type": "number", "minimum": -90, "maximum": 90},
+        "lon": {"type": "number", "minimum": -180, "maximum": 180},
+        "alt_m": {"type": "number"},
+        "fix": {"type": "boolean"}
+      }
+    },
+    "attitude": {
+      "type": "object",
+      "required": ["roll_deg", "pitch_deg", "yaw_deg"],
+      "properties": {
+        "roll_deg": {"type": "number", "minimum": -180, "maximum": 180},
+        "pitch_deg": {"type": "number", "minimum": -90, "maximum": 90},
+        "yaw_deg": {"type": "number", "minimum": 0, "exclusiveMaximum": 360}
+      }
+    }
+  },
+  "$defs": {
+    "drone_id": {"type": "string", "pattern": "^[a-z0-9]([a-z0-9-]{0,30}[a-z0-9])?$"}
+  }
+}

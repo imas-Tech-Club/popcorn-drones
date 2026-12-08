@@ -1,0 +1,12 @@
+{
+  "v": 1,
+  "drone_id": "sim-01",
+  "frame_ts": "2026-11-23T18:04:05.120Z",
+  "frame_seq": 1532,
+  "model": "yolo11n-coco",
+  "latency_ms": 84,
+  "detections": [
+    {"label": "person", "score": 0.91, "box": [0.12, 0.30, 0.25, 0.80]},
+    {"label": "car", "score": 0.67, "box": [0.55, 0.40, 0.95, 0.70]}
+  ]
+}

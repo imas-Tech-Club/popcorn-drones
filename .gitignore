@@ -1,0 +1,17 @@
+# Entorno local
+.env
+
+# Binarios de Go
+/bin/
+*.exe
+*.test
+*.out
+
+# Modelos y muestras (pesados; se bajan con un script, ver models/README.md)
+models/*.onnx
+samples/
+
+# Editores / SO
+.idea/
+.vscode/
+.DS_Store

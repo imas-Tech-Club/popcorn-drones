@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "drone_id": "sim-01",
+  "ts": "2026-11-23T18:04:05.000Z",
+  "battery": {"percent": 87, "voltage": 11.9},
+  "gps": {"lat": -34.6037, "lon": -58.3816, "alt_m": 42.5, "fix": true},
+  "attitude": {"roll_deg": 1.2, "pitch_deg": -3.4, "yaw_deg": 270.0}
+}

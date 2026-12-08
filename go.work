@@ -1,0 +1,9 @@
+go 1.24
+
+use (
+	./cmd/framesim
+	./cmd/popcorn
+	./pkg/envelope
+	./services/cv-worker
+	./services/mqtt-kafka-bridge
+)

@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/imas-Tech-Club/popcorn-drones/contracts/schemas/detections.schema.json",
+  "title": "Detecciones sobre un frame (contrato v1)",
+  "type": "object",
+  "required": ["v", "drone_id", "frame_ts", "model", "latency_ms", "detections"],
+  "properties": {
+    "v": {"const": 1},
+    "drone_id": {"type": "string", "pattern": "^[a-z0-9]([a-z0-9-]{0,30}[a-z0-9])?$"},
+    "frame_ts": {"type": "string", "format": "date-time"},
+    "frame_seq": {"type": "integer", "minimum": 0},
+    "model": {"type": "string", "minLength": 1},
+    "latency_ms": {"type": "integer", "minimum": 0},
+    "detections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["label", "score", "box"],
+        "properties": {
+          "label": {"type": "string", "minLength": 1},
+          "score": {"type": "number", "minimum": 0, "maximum": 1},
+          "box": {
+            "description": "[x1, y1, x2, y2] normalizados de 0 a 1, origen arriba a la izquierda; x1 <= x2 e y1 <= y2",
+            "type": "array",
+            "items": {"type": "number", "minimum": 0, "maximum": 1},
+            "minItems": 4,
+            "maxItems": 4
+          }
+        }
+      }
+    }
+  }
+}
